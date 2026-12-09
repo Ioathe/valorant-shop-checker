@@ -1,163 +1,153 @@
-# Valorant Shop Checker
+# 🎮 Valorant Shop Checker
 
-A web application to check your Valorant shop with Riot authentication via QR code scanning.
+A web application that lets you check your Valorant daily shop with **QR code authentication**. Scan a code with your phone, and your shop loads automatically on your browser.
 
-## Features
+## ✨ Features
 
-✨ **User Features:**
-- 🔐 Login via Riot app QR code scan
-- 👀 View current shop items (weapon skins, buddies, cards, sprays)
-- 💰 See item prices in VP
-- ⏱️ Shop refresh countdown timer
-- 📱 Responsive mobile-friendly design
+- **QR Code Authentication** - Scan to login (no passwords needed!)
+- **Live Shop Display** - See all 4 daily weapon skins with prices
+- **Real-time Countdown** - Timer shows when the shop refreshes
+- **Multi-User Support** - Multiple people can use it simultaneously
+- **Dark Valorant Theme** - Professional in-game inspired design
+- **Mobile Responsive** - Works on all devices
+- **Fast & Secure** - Built with FastAPI + modern web standards
 
-## Project Structure
-
-```
-valorant-shop-checker/
-├── main.py              # FastAPI backend
-├── requirements.txt     # Python dependencies
-└── static/
-    ├── index.html       # Main HTML page
-    ├── style.css        # Styling (Valorant theme)
-    └── app.js           # Frontend logic
-```
-
-## Setup & Installation
+## 🚀 Quick Start (Local Development)
 
 ### Prerequisites
-- Python 3.8+
-- pip
+- Python 3.9+
+- pip (Python package manager)
 
-### Installation Steps
+### Installation
 
-1. **Navigate to project directory:**
 ```bash
+# Clone the repository
+git clone https://github.com/YOUR_USERNAME/valorant-shop-checker.git
 cd valorant-shop-checker
-```
 
-2. **Create virtual environment (optional but recommended):**
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
-
-3. **Install dependencies:**
-```bash
+# Install dependencies
 pip install -r requirements.txt
-```
 
-4. **Run the server:**
-```bash
+# Run the server
 python -m uvicorn main:app --reload
 ```
 
-The app will be available at `http://localhost:8000`
+Open `http://localhost:8000` in your browser.
 
-## Usage
+## 📦 Deployment
 
-### For Testing
+### Deploy to DigitalOcean (Recommended)
 
-1. **Without Riot OAuth Integration (Demo Mode):**
-   - Use any test token in the "Use Access Token" field
-   - Click "Login"
-   - View demo shop items
+1. Push code to GitHub (see instructions in DEPLOYMENT_INSTRUCTIONS.md)
+2. Create DigitalOcean App Platform app connected to this repo
+3. Set runtime to Python 3.9
+4. Connect your domain (kamishi.ro)
+5. Done! 🎉
 
-2. **With Real Riot Authentication:**
-   - Implement Riot OAuth2 integration in `main.py` (see TODO comments)
-   - Replace mock shop data with actual Valorant API calls
-   - Add database for session management
+**Cost**: FREE for first 2 months ($200 DigitalOcean credit), then $5-12/month
 
-## Configuration
+[Full deployment guide →](DEPLOYMENT_INSTRUCTIONS.md)
 
-### Environment Variables (Optional)
+## 📂 Project Structure
 
-Create a `.env` file for sensitive data:
-
-```env
-RIOT_CLIENT_ID=your_riot_client_id
-RIOT_CLIENT_SECRET=your_riot_client_secret
+```
+valorant-shop-checker/
+├── main.py                 # FastAPI backend
+├── static/
+│   ├── index.html         # HTML pages
+│   ├── app.js             # Frontend logic
+│   └── style.css          # Styling
+├── requirements.txt       # Python dependencies
+├── Procfile              # DigitalOcean config
+└── DEPLOYMENT_INSTRUCTIONS.md  # Setup guide
 ```
 
-## API Endpoints
+## 🔧 How It Works
 
-### Authentication
+### Authentication Flow
+1. User lands on the site
+2. Clicks "Generate QR Code"
+3. QR code displays (points to callback URL)
+4. User scans with their phone
+5. Phone redirects to backend callback
+6. Backend creates session
+7. Frontend detects authentication via polling
+8. Shop automatically loads ✅
 
-**POST `/api/login`**
-- Request: `{ "access_token": "token" }`
-- Response: `{ "success": true, "session_id": "..." }`
+### Shop Display
+- Shows exactly 4 weapon skins (as in real Valorant)
+- Displays player username and credit balance
+- Real-time countdown to next refresh
+- Item prices in VP (Valorant Points)
 
-**GET `/api/logout/{session_id}`**
-- Logout user and clear session
+## 🛠️ Tech Stack
 
-### Shop
+- **Backend**: FastAPI (Python)
+- **Frontend**: Vanilla JavaScript, HTML5, CSS3
+- **QR Code**: Python `qrcode` library
+- **Hosting**: DigitalOcean App Platform
+- **Domain**: Custom domain support
 
-**GET `/api/shop/{session_id}`**
-- Returns shop data with items, prices, and rotation info
-- Response includes weapon skins, buddies, cards, sprays
+## 📋 API Endpoints
 
-## Development Notes
+| Endpoint | Method | Purpose |
+|----------|--------|---------|
+| `/api/health` | GET | Health check |
+| `/api/qr/generate` | POST | Generate new QR code |
+| `/api/qr/status/{id}` | GET | Check auth status |
+| `/api/shop/{session_id}` | GET | Fetch shop items |
+| `/api/logout/{session_id}` | GET | Logout user |
+| `/auth/callback` | GET | OAuth callback |
 
-### Next Steps to Production
+## 🔐 Security
 
-1. **Riot OAuth Integration:**
-   - Register with Riot Developer Portal
-   - Implement OAuth2 flow in backend
-   - Add proper token verification
+- Session-based authentication (no passwords stored)
+- HTTPS ready (DigitalOcean auto-SSL)
+- CORS configured for cross-origin requests
+- Input validation on all endpoints
 
-2. **Database:**
-   - Add PostgreSQL/MongoDB for session storage
-   - Store user preferences and shop history
+## 📱 Browser Support
 
-3. **Real API Integration:**
-   - Use Valorant API (https://valorant-api.com)
-   - Cache shop data for performance
-   - Add error handling for API failures
+- Chrome/Edge 90+
+- Firefox 88+
+- Safari 14+
+- Mobile browsers (iOS Safari, Chrome Android)
 
-4. **Security:**
-   - Implement CSRF protection
-   - Add rate limiting
-   - Secure session tokens with JWT
-   - Use HTTPS in production
+## 🤝 Contributing
 
-5. **Features to Add:**
-   - Notifications when specific skins are in shop
-   - Price history tracking
-   - Wishlist functionality
-   - Multi-account support
+This project is open source! Feel free to:
+- Report bugs via GitHub Issues
+- Submit pull requests for improvements
+- Suggest new features
 
-## Troubleshooting
+## 📝 License
 
-**Port already in use?**
-```bash
-python -m uvicorn main:app --reload --port 8001
-```
+MIT License - feel free to use this project for personal or commercial use.
 
-**Module not found?**
-```bash
-pip install -r requirements.txt
-```
+## 🆘 Support
 
-**CORS issues?**
-Add to main.py:
-```python
-from fastapi.middleware.cors import CORSMiddleware
+Having issues? Check out:
+- [DEPLOYMENT_INSTRUCTIONS.md](DEPLOYMENT_INSTRUCTIONS.md) - Full setup guide
+- [QUICK_DEPLOY.txt](QUICK_DEPLOY.txt) - Quick checklist
+- GitHub Issues - Ask questions
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-```
+## 🎯 Roadmap
 
-## License
+- [ ] Real Riot OAuth2 integration (when Riot releases it)
+- [ ] Persistent shop history
+- [ ] Multiple account support
+- [ ] Notifications for new shops
+- [ ] Custom cosmetics display
+- [ ] Mobile app version
 
-MIT License - Feel free to use and modify!
+## 📚 Resources
 
-## Support
+- [Valorant API Documentation](https://developer.riotgames.com)
+- [FastAPI Documentation](https://fastapi.tiangolo.com)
+- [DigitalOcean App Platform](https://www.digitalocean.com/products/app-platform)
 
-For issues or questions about Valorant integration, check:
-- Riot Developer Portal: https://developer.riotgames.com/
-- Valorant API: https://valorant-api.com/
+---
+
+**Made with ❤️ for Valorant players**
+
+[Deploy Now →](DEPLOYMENT_INSTRUCTIONS.md) | [Live Demo →](https://shop.kamishi.ro)
