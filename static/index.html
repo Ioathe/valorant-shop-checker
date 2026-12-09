@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valorant Shop Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="auth-screen" class="screen active">
+            <div class="auth-container">
+                <div class="logo">
+                    <h1>VALORANT</h1>
+                    <p>Shop Checker</p>
+                </div>
+                
+                <div class="auth-content">
+                    <h2>Scan to Login</h2>
+                    <p class="subtitle">Use your phone to scan the QR code below</p>
+                    
+                    <div id="qr-container" class="qr-container">
+                        <div id="qr-code-image">
+                            <img id="qr-img" src="" alt="QR Code" />
+                        </div>
+                        <p class="qr-hint">📱 Scan this code with your phone</p>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h3>✓ How it works</h3>
+                        <ol>
+                            <li>Scan the QR code with your phone</li>
+                            <li>Authenticate with Riot</li>
+                            <li>Your shop will load automatically</li>
+                        </ol>
+                    </div>
+                    
+                    <button id="login-btn" class="btn-primary" onclick="generateNewQR()">
+                        Generate QR Code
+                    </button>
+                    
+                    <div id="auth-error" class="error-message"></div>
+                    <div id="auth-status" class="success-message"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="shop-screen" class="screen">
+            <header class="shop-header">
+                <div class="header-content">
+                    <h1>VALORANT SHOP</h1>
+                    <div class="header-info">
+                        <span id="username" class="username"></span>
+                        <span id="credit-display" class="credits"></span>
+                    </div>
+                </div>
+                <button id="logout-btn" class="btn-secondary">Logout</button>
+            </header>
+
+            <div class="shop-container">
+                <div class="shop-info">
+                    <p>Shop refreshes in: <span id="timer">23h 59m</span></p>
+                </div>
+
+                <div id="shop-items-container" class="shop-items">
+                    <!-- Items will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <div id="loading-screen" class="screen">
+            <div class="loading-container">
+                <div class="spinner"></div>
+                <p>Loading your shop...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
