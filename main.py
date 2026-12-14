@@ -43,6 +43,11 @@ async def health_check():
     """Health check endpoint"""
     return {"status": "online"}
 
+@app.get("/callback/riot.txt")
+async def serve_riot_verification():
+    """Serve Riot OAuth verification file"""
+    return FileResponse("riot.txt", media_type="text/plain")
+
 @app.post("/api/qr/generate")
 async def generate_qr():
     """
